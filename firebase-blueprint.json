@@ -1,0 +1,253 @@
+{
+  "entities": {
+    "RestaurantProfile": {
+      "title": "RestaurantProfile",
+      "description": "Public restaurant branding, address, tax/delivery config, and integration readiness flags.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Primary English brand name." },
+        "hindiName": { "type": "string", "description": "Hindi brand name." },
+        "tagline": { "type": "string", "description": "Short restaurant tagline." },
+        "address": { "type": "string", "description": "Street address in Dumraon, Bihar." },
+        "plusCode": { "type": "string", "description": "Google Maps Plus Code." },
+        "phone": { "type": "string", "description": "Contact phone number." },
+        "email": { "type": "string", "description": "Contact email address." },
+        "openingHours": { "type": "string", "description": "Daily opening hours." },
+        "logoBase64": { "type": "string", "description": "Optional compressed custom logo base64 string." },
+        "gstNumber": { "type": "string", "description": "GSTIN registration number." },
+        "deliveryFee": { "type": "number", "description": "Standard delivery fee in INR." },
+        "taxRatePercent": { "type": "number", "description": "GST percentage." },
+        "minOrderAmount": { "type": "number", "description": "Minimum online order amount in INR." },
+        "adminPasscode": { "type": "string", "description": "Secondary admin portal passcode." },
+        "acceptingOnlineOrders": { "type": "boolean", "description": "Whether online ordering is enabled." },
+        "acceptingReservations": { "type": "boolean", "description": "Whether table reservations are enabled." },
+        "smsNotificationsReady": { "type": "boolean", "description": "Readiness flag for future SMS integration." },
+        "onlinePaymentsReady": { "type": "boolean", "description": "Readiness flag for future online payment gateway." },
+        "qrOrderingReady": { "type": "boolean", "description": "Readiness flag for future QR table ordering." },
+        "autoWaiterAssignReady": { "type": "boolean", "description": "Readiness flag for future automatic waiter assignment." },
+        "activeMenuVersion": { "type": "string", "description": "Label of currently active menu version." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp of last update." }
+      },
+      "required": [
+        "name", "hindiName", "tagline", "address", "plusCode", "phone", "email",
+        "openingHours", "gstNumber", "deliveryFee", "taxRatePercent", "minOrderAmount",
+        "adminPasscode", "acceptingOnlineOrders", "acceptingReservations",
+        "smsNotificationsReady", "onlinePaymentsReady", "qrOrderingReady",
+        "autoWaiterAssignReady", "activeMenuVersion", "updatedAt"
+      ]
+    },
+    "MenuItem": {
+      "title": "MenuItem",
+      "description": "Food or bakery item on the Lajij Bakkery menu.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "hindiName": { "type": "string" },
+        "category": { "type": "string" },
+        "description": { "type": "string" },
+        "price": { "type": "number" },
+        "imageKey": { "type": "string" },
+        "customImageBase64": { "type": "string" },
+        "veg": { "type": "boolean" },
+        "available": { "type": "boolean" },
+        "popular": { "type": "boolean" },
+        "prepTimeMinutes": { "type": "integer" },
+        "spiceLevel": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "name", "hindiName", "category", "description", "price", "imageKey",
+        "veg", "available", "popular", "prepTimeMinutes", "spiceLevel", "createdAt", "updatedAt"
+      ]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Customer profile and loyalty account.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "address": { "type": "string" },
+        "loyaltyPoints": { "type": "integer" },
+        "loyaltyTier": { "type": "string", "enum": ["Bronze", "Silver", "Gold", "Royal"] },
+        "totalOrders": { "type": "integer" },
+        "totalSpent": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "displayName", "email", "phone", "address",
+        "loyaltyPoints", "loyaltyTier", "totalOrders", "totalSpent", "createdAt", "updatedAt"
+      ]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Online food order and billing record.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "customerName": { "type": "string" },
+        "customerPhone": { "type": "string" },
+        "deliveryAddress": { "type": "string" },
+        "orderType": { "type": "string", "enum": ["Delivery", "Takeaway", "Dine-In QR"] },
+        "tableNumber": { "type": "string" },
+        "itemsSummary": { "type": "string" },
+        "itemsCount": { "type": "integer" },
+        "lineItems": { "type": "array" },
+        "subtotal": { "type": "number" },
+        "taxAmount": { "type": "number" },
+        "deliveryFee": { "type": "number" },
+        "discountAmount": { "type": "number" },
+        "totalAmount": { "type": "number" },
+        "paymentMethod": { "type": "string" },
+        "paymentStatus": { "type": "string", "enum": ["Pending", "Paid", "Refunded"] },
+        "status": { "type": "string", "enum": ["Placed", "Preparing", "Ready", "Out for Delivery", "Completed", "Cancelled"] },
+        "assignedWaiterName": { "type": "string" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "customerName", "customerPhone", "deliveryAddress", "orderType", "tableNumber",
+        "itemsSummary", "itemsCount", "lineItems", "subtotal", "taxAmount", "deliveryFee",
+        "discountAmount", "totalAmount", "paymentMethod", "paymentStatus", "status",
+        "assignedWaiterName", "notes", "createdAt", "updatedAt"
+      ]
+    },
+    "Reservation": {
+      "title": "Reservation",
+      "description": "Customer table reservation.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "guestName": { "type": "string" },
+        "guestPhone": { "type": "string" },
+        "guestCount": { "type": "integer" },
+        "reservationDate": { "type": "string" },
+        "timeSlot": { "type": "string" },
+        "seatingPreference": { "type": "string" },
+        "specialRequest": { "type": "string" },
+        "tableAssigned": { "type": "string" },
+        "status": { "type": "string", "enum": ["Requested", "Confirmed", "Seated", "Completed", "Cancelled"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "guestName", "guestPhone", "guestCount", "reservationDate", "timeSlot",
+        "seatingPreference", "specialRequest", "tableAssigned", "status", "createdAt", "updatedAt"
+      ]
+    },
+    "StaffMember": {
+      "title": "StaffMember",
+      "description": "Restaurant employee or waiter record.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "role": { "type": "string" },
+        "phone": { "type": "string" },
+        "shift": { "type": "string" },
+        "assignedTables": { "type": "string" },
+        "active": { "type": "boolean" },
+        "salaryMonthly": { "type": "number" },
+        "joinedDate": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "name", "role", "phone", "shift", "assignedTables",
+        "active", "salaryMonthly", "joinedDate", "createdAt", "updatedAt"
+      ]
+    },
+    "MenuVersion": {
+      "title": "MenuVersion",
+      "description": "Historical menu snapshot and import log.",
+      "type": "object",
+      "properties": {
+        "versionLabel": { "type": "string" },
+        "sourceType": { "type": "string" },
+        "fileName": { "type": "string" },
+        "itemCount": { "type": "integer" },
+        "notes": { "type": "string" },
+        "publishedBy": { "type": "string" },
+        "snapshotItems": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "versionLabel", "sourceType", "fileName", "itemCount",
+        "notes", "publishedBy", "snapshotItems", "createdAt"
+      ]
+    },
+    "ContactMessage": {
+      "title": "ContactMessage",
+      "description": "Customer inquiry from the Contact page.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "senderName": { "type": "string" },
+        "senderEmail": { "type": "string" },
+        "senderPhone": { "type": "string" },
+        "subject": { "type": "string" },
+        "message": { "type": "string" },
+        "status": { "type": "string", "enum": ["New", "Replied"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "senderName", "senderEmail", "senderPhone",
+        "subject", "message", "status", "createdAt"
+      ]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Authorized restaurant administrator record.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string" },
+        "name": { "type": "string" },
+        "role": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "name", "role", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/restaurant_profile/{profileId}": {
+      "schema": { "$ref": "#/entities/RestaurantProfile" },
+      "description": "Singleton restaurant profile and settings document (main)."
+    },
+    "/menu_items/{itemId}": {
+      "schema": { "$ref": "#/entities/MenuItem" },
+      "description": "Publicly readable menu catalog managed by administrators."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Customer profile and loyalty balance isolated to owner and admins."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer online orders and billing records."
+    },
+    "/reservations/{reservationId}": {
+      "schema": { "$ref": "#/entities/Reservation" },
+      "description": "Customer table reservations."
+    },
+    "/staff/{staffId}": {
+      "schema": { "$ref": "#/entities/StaffMember" },
+      "description": "Admin-only employee and waiter management collection."
+    },
+    "/menu_versions/{versionId}": {
+      "schema": { "$ref": "#/entities/MenuVersion" },
+      "description": "Admin-only menu version history and import snapshots."
+    },
+    "/contact_messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ContactMessage" },
+      "description": "Customer contact inquiries."
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Authorized administrator registry."
+    }
+  }
+}

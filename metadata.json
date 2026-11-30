@@ -1,0 +1,6 @@
+{
+  "name": "Lajij Bakkery",
+  "description": "Artisanal Indian bakery and restaurant ordering, table reservations, and administration suite for Lajij Bakkery in Dumraon, Bihar.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

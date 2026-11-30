@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">Lajij Bakkery</string>
+    <string name="brand_name_en">LAJIJ BAKKERY</string>
+    <string name="brand_name_hi">लजीज बक्केरी</string>
+    <string name="brand_tagline">Artisanal Bakery &amp; Modern Indian Kitchen • Dumraon</string>
+    <string name="brand_address">H48R+WM2, SH 79, Dumraon, Bihar 802136, India</string>
+    <string name="brand_plus_code">H48R+WM2, SH 79</string>
+    <string name="sign_in_google">Sign in with Google</string>
+    <string name="admin_portal_title">Admin Portal</string>
+    <string name="open_google_maps">Open in Google Maps</string>
+</resources>
